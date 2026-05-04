@@ -1,0 +1,44 @@
+#include<iostream>
+#include<string>
+#include<random>
+#include<algorithm>
+
+const std::string uppercase="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const std::string lowercase="abcdefghijklmnopqrstuvwxyz";
+const std::string numbers="1234567890";
+
+std::string generateAddress(){
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    std::string address="";
+
+    std::uniform_int_distribution<>distNum(0,numbers.length()-1);
+    for(int i{};i<10;i++){
+    char ranNum=numbers[distNum(gen)];
+    address+=ranNum;
+    }
+
+    std::uniform_int_distribution<>distUpper(0,uppercase.length()-1);
+    for(int i{};i<9;i++){
+    char ranUppercase=uppercase[distUpper(gen)];
+    address+=ranUppercase;
+    }
+
+    std::uniform_int_distribution<>distLower(0,lowercase.length()-1);
+    for(int i{};i<9;i++){
+    char ranLowercase=lowercase[distLower(gen)];
+    address+=ranLowercase;
+    }
+    
+    //shuffle to get final address
+    std::shuffle(address.begin(), address.end(), gen);
+    
+    return address;
+}
+
+int main(){
+    std::string myaddress=generateAddress();
+    std::cout<<"Bitcoin address: "<<myaddress<<std::endl;
+    return 0;
+}
